@@ -1,0 +1,2 @@
+# Contributing
+Changes should identify the target network and source version, include reproducible tests, and preserve the testnet/mainnet distinction. Never commit secrets, keyring files, node states, private logs or credentials. Review upstream licensing and do not replace the pinned source without updating provenance, build results and regression tests. Publication and production releases require owner approval.

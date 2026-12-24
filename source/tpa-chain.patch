@@ -1,0 +1,85 @@
+diff --git a/simapp/app_config.go b/simapp/app_config.go
+index 13c9a98..f9817bc 100644
+--- a/simapp/app_config.go
++++ b/simapp/app_config.go
+@@ -104,7 +104,7 @@ var (
+ 			{
+ 				Name: runtime.ModuleName,
+ 				Config: appconfig.WrapAny(&runtimev1alpha1.Module{
+-					AppName: "SimApp",
++					AppName: "TPAChain",
+ 					// NOTE: upgrade module is required to be prioritized
+ 					PreBlockers: []string{
+ 						upgradetypes.ModuleName,
+@@ -167,7 +167,7 @@ var (
+ 			{
+ 				Name: authtypes.ModuleName,
+ 				Config: appconfig.WrapAny(&authmodulev1.Module{
+-					Bech32Prefix:             "cosmos",
++					Bech32Prefix:             "tpa",
+ 					ModuleAccountPermissions: moduleAccPerms,
+ 					// By default modules authority is the governance module. This is configurable with the following:
+ 					// Authority: "group", // A custom module authority can be set using a module name
+@@ -189,8 +189,8 @@ var (
+ 				Config: appconfig.WrapAny(&stakingmodulev1.Module{
+ 					// NOTE: specifying a prefix is only necessary when using bech32 addresses
+ 					// If not specfied, the auth Bech32Prefix appended with "valoper" and "valcons" is used by default
+-					Bech32PrefixValidator: "cosmosvaloper",
+-					Bech32PrefixConsensus: "cosmosvalcons",
++					Bech32PrefixValidator: "tpavaloper",
++					Bech32PrefixConsensus: "tpavalcons",
+ 				}),
+ 			},
+ 			{
+diff --git a/simapp/simd/cmd/root.go b/simapp/simd/cmd/root.go
+index 19d197f..28580a0 100644
+--- a/simapp/simd/cmd/root.go
++++ b/simapp/simd/cmd/root.go
+@@ -45,7 +45,7 @@ func NewRootCmd() *cobra.Command {
+ 		WithViper("") // In simapp, we don't use any prefix for env variables.
+ 
+ 	rootCmd := &cobra.Command{
+-		Use:           "simd",
++		Use:           "tpachaind",
+ 		Short:         "simulation app",
+ 		SilenceErrors: true,
+ 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+diff --git a/simapp/simd/cmd/root_di.go b/simapp/simd/cmd/root_di.go
+index 4fe8c4d..a95df6e 100644
+--- a/simapp/simd/cmd/root_di.go
++++ b/simapp/simd/cmd/root_di.go
+@@ -48,7 +48,7 @@ func NewRootCmd() *cobra.Command {
+ 	}
+ 
+ 	rootCmd := &cobra.Command{
+-		Use:           "simd",
++		Use:           "tpachaind",
+ 		Short:         "simulation app",
+ 		SilenceErrors: true,
+ 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+diff --git a/types/address.go b/types/address.go
+index cd913d4..48e0eae 100644
+--- a/types/address.go
++++ b/types/address.go
+@@ -36,7 +36,7 @@ const (
+ 	//	config.Seal()
+ 
+ 	// Bech32MainPrefix defines the main SDK Bech32 prefix of an account's address
+-	Bech32MainPrefix = "cosmos"
++	Bech32MainPrefix = "tpa"
+ 
+ 	// Purpose is the ATOM purpose as defined in SLIP44 (https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
+ 	Purpose = 44
+diff --git a/types/staking.go b/types/staking.go
+index 38019d4..0c77baa 100644
+--- a/types/staking.go
++++ b/types/staking.go
+@@ -18,7 +18,7 @@ const ValidatorUpdateDelay int64 = 1
+ var (
+ 	// DefaultBondDenom is the default bondable coin denomination (defaults to stake)
+ 	// Overwriting this value has the side effect of changing the default denomination in genesis
+-	DefaultBondDenom = "stake"
++	DefaultBondDenom = "utpa"
+ 
+ 	// DefaultPowerReduction is the default amount of staking tokens required for 1 unit of consensus-engine power
+ 	DefaultPowerReduction = sdkmath.NewIntFromUint64(1000000)

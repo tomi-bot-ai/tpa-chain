@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "TPA Chain",
+  "asset": {
+    "symbol": "TPA",
+    "type": "native-coin",
+    "contractAddress": null,
+    "baseDenom": "utpa",
+    "displayDenom": "TPA",
+    "decimals": 6,
+    "addressPrefix": "tpa"
+  },
+  "protocol": {
+    "sdk": "Cosmos SDK source v0.50.14",
+    "consensus": "CometBFT v0.38.12",
+    "productionChainIdCandidate": "tpa-mainnet-1",
+    "mainnetLive": false,
+    "publicRpc": null,
+    "publicExplorer": null,
+    "genesisSha256": null,
+    "testnet": {
+      "chainId": "tpa-testnet-1",
+      "lastVerifiedStatus": "see live status endpoint",
+      "lastVerifiedAtUtc": "2026-12-24T02:54:37.503417+00:00",
+      "validatorCount": null,
+      "genesisSha256": "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a",
+      "genesisUrl": "https://tpachain.com/testnet-genesis.json",
+      "verificationUrl": "https://tpachain.com/testnet-verification.json",
+      "publicRpc": null,
+      "publicP2p": false,
+      "publicExplorer": "https://tpachain.com/explorer/",
+      "independentValidatorOperatorsVerified": false,
+      "scope": "Hosted testnet; live restricted HTTPS read-only API; mainnet and public RPC/P2P not deployed",
+      "publicReadOnlyApi": "https://tpachain.com/api/testnet/status",
+      "networkStatusUrl": "https://tpachain.com/network/",
+      "validatorCountSource": "https://tpachain.com/api/testnet/status",
+      "lastVerifiedValidatorCount": 2,
+      "twoValidatorVerificationUrl": "https://tpachain.com/testnet-two-validator-verification.json",
+      "sameHost": true,
+      "additionalValidatorDeployments": "Two planned; separate hosts not yet provisioned",
+      "readOnlyEndpoints": {
+        "status": "https://tpachain.com/api/testnet/status",
+        "block": "https://tpachain.com/api/testnet/block?height=HEIGHT",
+        "tx": "https://tpachain.com/api/testnet/tx?hash=HASH",
+        "account": "https://tpachain.com/api/testnet/account?address=ADDRESS",
+        "history": "https://tpachain.com/api/testnet/history?address=ADDRESS",
+        "staking": "https://tpachain.com/api/testnet/staking",
+        "delegations": "https://tpachain.com/api/testnet/delegations?address=ADDRESS"
+      },
+      "readOnlyRpcFallback": "Two verified loopback RPC endpoints on the same VPS; fresh data required; cross-check finalized block when both available",
+      "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json"
+    },
+    "sdkUpstreamCommit": "f2e6295b662fdb27ea33da1296c29588ccdaab42",
+    "sdkTpaSourceCommit": "46165e2c4a161bb614f866a068c8df3b5ebca4a4",
+    "sdkModuleVersionLabel": "v0.50.8 replaced by pinned local source"
+  },
+  "economics": {
+    "status": "owner-approved-allocation-not-issued",
+    "initialSupplyTpa": "100000000",
+    "circulatingSupplyTpa": null,
+    "allocationsTpa": {
+      "community": "40000000",
+      "founder": "20000000",
+      "treasuryIncludingDevelopment": "20000000",
+      "validatorReserve": "15000000",
+      "liquidity": "5000000"
+    },
+    "founderVesting": {
+      "cliffCalendarMonths": 12,
+      "linearCalendarMonths": 36
+    },
+    "scheduledInflation": "0",
+    "immutableSupplyCap": false
+  },
+  "status": {
+    "localFourValidatorRehearsal": "passed",
+    "publicTrading": false,
+    "depositWithdrawal": false,
+    "independentAudit": false,
+    "hostedTestnetRehearsal": "pass"
+  },
+  "links": {
+    "website": "https://tpachain.com/",
+    "whitepaper": "https://tpachain.com/whitepaper.pdf",
+    "developerPortal": "https://tpachain.com/developers/",
+    "support": "support@trading-pro-analytic.com",
+    "network": "https://tpachain.com/network/",
+    "explorer": "https://tpachain.com/explorer/"
+  },
+  "asOf": "2026-12-24"
+}

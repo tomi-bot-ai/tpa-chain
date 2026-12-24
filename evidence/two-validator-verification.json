@@ -1,0 +1,23 @@
+{
+  "verifiedAtUtc": "2026-12-24T02:54:37.503417+00:00",
+  "chainId": "tpa-testnet-1",
+  "height": 215,
+  "blockHash": "0C8B16F9CE577C660C776F5BAE8A3CAEA4D29526FF7DF4DA216576527C3F91F9",
+  "consensusValidators": [
+    {
+      "address": "B312795E01C7ECA91B5A211B6478F91299EED812",
+      "votingPower": "100000",
+      "signedCommit": true
+    },
+    {
+      "address": "A86BC6D4159AB1957C232AEF8C78FF37673D7D59",
+      "votingPower": "1000",
+      "signedCommit": true
+    }
+  ],
+  "bothNodesSynced": true,
+  "sameHost": true,
+  "independentOperatorsVerified": false,
+  "mainnetLive": false,
+  "registrationTxHash": "35333346584059327702A660BEBB8EE692C7C6C9219B9832BBE48DB61A4D227C"
+}

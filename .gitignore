@@ -1,0 +1,21 @@
+# Working builds and node data
+/build/
+/.upstream/
+/node_modules/
+/data/
+/config/private/
+/devnet/
+/keyring-*/
+/logs/
+/backups/
+/.env*
+*.pem
+*.key
+*.ppk
+*.p12
+*priv_validator_key.json
+*priv_validator_state.json
+*node_key.json
+*.seed
+*.mnemonic
+*.secret

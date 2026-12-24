@@ -1,0 +1,25 @@
+{
+  "chainId": "tpa-testnet-1",
+  "hash": "726DCE1F302DBDAD5E5ED25B13E432EFE1BA24F33D33F1A7A96D3C09378DED8A",
+  "height": 381,
+  "from": "tpa1zr0szrq3g8q3hq3wxla20prtnnhesvmxn22p68",
+  "to": "tpa1dl8wk6kdtpmsxeq8l8rt5stpueh8dh8u03l477",
+  "amountUtpa": "123456",
+  "feeUtpa": "5000",
+  "recipientBalanceBeforeUtpa": "1234567",
+  "recipientBalanceAfterUtpa": "1358023",
+  "blockHash": "332DF1C47C3A3A46FF69DFD231607DAF283D6C992BA9EDB56B99BCCA8A79E87C",
+  "observedBothNodes": true,
+  "verifiedAtUtc": "2026-12-24T03:09:12.391429+00:00",
+  "testOnly": true,
+  "browserTests": [
+    "outgoing and incoming history",
+    "staking state, delegation and rewards",
+    "receive verification and copy",
+    "unsigned transfer and insufficient balance guard",
+    "explorer exact amount and fee",
+    "explorer account history",
+    "network consensus and staking",
+    "mobile layout"
+  ]
+}

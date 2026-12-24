@@ -15,3 +15,5 @@ Browser verification passed outgoing/incoming activity, staking pool/delegations
 RPC fallback test simulated an unavailable first endpoint without shutting down the first validator. The second returned a fresh read; both real nodes remained running.
 
 Run `node scripts/smoke-api.cjs` against public read endpoints for current integration checks. These tests are not an independent security audit or production performance benchmark.
+
+TPA Pay browser checks also passed exact transfer matching and rejection of incorrect amount or recipient, including responsive mobile layout. No payout or order credit was created.

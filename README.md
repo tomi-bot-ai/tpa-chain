@@ -26,6 +26,7 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 - [Architecture and source provenance](docs/architecture.md)
 - [Build and node operator guide](docs/build-and-node.md)
 - [Public API reference](docs/api.md)
+- [Machine-readable OpenAPI specification](docs/openapi.json)
 - [Native asset and tokenomics](docs/tokenomics.md)
 - [Network operations and release gates](docs/operations.md)
 - [Security model](docs/security.md)

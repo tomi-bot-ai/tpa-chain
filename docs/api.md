@@ -30,3 +30,5 @@ Obtain transaction details, require result code 0, compare the **expected recipi
 
 ## Signing and broadcasting
 Raw RPC, gRPC, public P2P, broadcast and signing are not exposed through this read bridge. Wallet can prepare a non-signed native message with a suggested staging fee, not a complete signed transaction. Production signer, chain configuration and transaction submission must be independently validated.
+
+Machine-readable OpenAPI: [openapi.json](openapi.json) and https://tpachain.com/testnet-openapi.json.

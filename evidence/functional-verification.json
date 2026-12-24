@@ -20,6 +20,10 @@
     "explorer exact amount and fee",
     "explorer account history",
     "network consensus and staking",
-    "mobile layout"
+    "mobile layout",
+    "TPA Pay exact amount and recipient match",
+    "TPA Pay amount mismatch rejected",
+    "TPA Pay recipient mismatch rejected",
+    "TPA Pay mobile layout"
   ]
 }

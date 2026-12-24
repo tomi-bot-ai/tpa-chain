@@ -1,0 +1,14 @@
+name: Read-only testnet integration check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify hosted genesis digest
+        run: echo "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a  testnet/genesis.json" | sha256sum --check
+      - name: Check public API
+        run: node scripts/smoke-api.cjs

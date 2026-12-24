@@ -48,7 +48,8 @@
         "delegations": "https://tpachain.com/api/testnet/delegations?address=ADDRESS"
       },
       "readOnlyRpcFallback": "Two verified loopback RPC endpoints on the same VPS; fresh data required; cross-check finalized block when both available",
-      "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json"
+      "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json",
+      "openApiUrl": "https://tpachain.com/testnet-openapi.json"
     },
     "sdkUpstreamCommit": "f2e6295b662fdb27ea33da1296c29588ccdaab42",
     "sdkTpaSourceCommit": "46165e2c4a161bb614f866a068c8df3b5ebca4a4",

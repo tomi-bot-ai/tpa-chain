@@ -86,7 +86,9 @@
     "developerPortal": "https://tpachain.com/developers/",
     "support": "support@trading-pro-analytic.com",
     "network": "https://tpachain.com/network/",
-    "explorer": "https://tpachain.com/explorer/"
+    "explorer": "https://tpachain.com/explorer/",
+    "sourceRepository": "https://github.com/tomi-bot-ai/tpa-chain",
+    "testnetDocumentationRelease": "https://github.com/tomi-bot-ai/tpa-chain/releases/tag/v0.1.0-testnet-docs"
   },
   "asOf": "2026-12-24"
 }

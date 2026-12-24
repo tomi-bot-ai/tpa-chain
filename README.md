@@ -41,4 +41,4 @@ Run `node scripts/smoke-api.cjs` using Node.js 20+ to verify live read-only inte
 
 Refer to [SECURITY.md](SECURITY.md) for vulnerability reports. Upstream license is preserved. Licensing of TPA-specific documentation/contributions is pending owner approval.
 
-This is a publication candidate. Public release of this repository and subsequent mainnet deployment are separate decisions.
+Public testnet documentation is published in this repository. The [versioned pre-release](https://github.com/tomi-bot-ai/tpa-chain/releases/tag/v0.1.0-testnet-docs) is a reproducible documentation snapshot, not a mainnet launch. Mainnet deployment remains a separate decision.

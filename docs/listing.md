@@ -13,3 +13,7 @@ This repository provides verification materials for technical pre-review: native
 Publish mainnet chain ID and genesis hash; native denomination and decimals; deposit-address format and memo policy; confirmed RPC/REST endpoints and availability policy; fee rules; confirmation/finality requirements; signing and wallet integration instructions; reconciliation and reorg/incident handling; operational contacts and versioned release notes.
 
 For initial technical review, link the current official developer portal and read-only API. Do not present hosted test coins as tradable assets.
+
+
+## RPC edge candidate (2026-12-25)
+The [read-only RPC edge candidate](../scripts/rpc-edge/README.md) implements a narrowly scoped, loopback-only CometBFT GET proxy with chain-identity, synchronization and freshness checks. It passed 22 synthetic gateway checks and nine actual RPC reads plus two blocked write attempts on a disposable TPA testnet using the pinned binary. See [verification evidence](../evidence/rpc-candidate-verification.json). This is a tested implementation candidate, not a publicly accessible RPC node or a mainnet launch. Dedicated RPC infrastructure, cross-host and independent-operator verification, production genesis ceremony and independent review remain required.

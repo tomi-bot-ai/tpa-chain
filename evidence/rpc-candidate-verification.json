@@ -1,0 +1,29 @@
+{
+    "status":  "RPC_CANDIDATE_TESTED_NOT_DEPLOYED",
+    "date":  "2026-12-25",
+    "existingHostedChain":  "tpa-testnet-1",
+    "mainnetLive":  false,
+    "publicRawRpc":  false,
+    "independentOperatorsVerified":  false,
+    "mockGatewayChecks":  22,
+    "realBinaryFixture":  {
+                              "readMethods":  9,
+                              "disposable":  true,
+                              "cleanupVerified":  true,
+                              "writePathsRejected":  2,
+                              "chain":  "tpa-testnet-9999",
+                              "height":  2
+                          },
+    "shellSyntaxPassed":  true,
+    "linuxDeploymentValidated":  false,
+    "productionGenesisFinal":  false,
+    "scope":  "Local test evidence only. Dedicated public RPC node not provisioned or reachable; no production issuance or trading.",
+    "sha256":  {
+                   "test-live-fixture.cjs":  "d31ca4df7682e0afed11a09f72f132ea5831e7a5a054209fcc9faccfd8ed9a9d",
+                   "test-rpc-gateway.cjs":  "6e31f606a5f5c97eb6fc4274d6c6e0406ca05acb7abb0f89675737337a1990ee",
+                   "rpc-readonly-gateway.cjs":  "9bd97b162db8cab0ed2c163237182ab155d21f35497f27c72ceeadfa2d16de66",
+                   "README.md":  "5f38bec7bbdad445da52b96c8bdbad62c7aaf93e20cfdb97dbbd5683d1fa8abc",
+                   "prepare-testnet-rpc.sh":  "6f310a016c445aed9033051fcfc218c6462eb9846f6c68708e1285c91e79bf5e",
+                   "nginx-rpc-testnet.example.conf":  "dcee7fb5ebd6d1aebd500a55d70eee0380d005c85035b48a6c3ff2781b39f1c6"
+               }
+}

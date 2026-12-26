@@ -7,7 +7,7 @@ Prepared 2026-12-26. For early technical due diligence, not a declaration of mai
 - Hosted chain tpa-testnet-1; genesis SHA-256 1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a. Worthless testnet funds.
 - Mainnet chain ID/genesis hash, release date and production RPC not finalized/activated.
 - Approved proposed genesis 100,000,000 TPA: community 40%, founder 20%, treasury/development 20%, validator reserve 15%, liquidity 5%. Founder 12-month cliff then 36-month linear vesting. Target zero scheduled inflation; not an immutable supply cap. Production issuance, vesting and controls unverified.
-- Two live testnet voting processes share one host with unequal voting power. Two further deployments pending. Separate keys/processes do not establish independence.
+- Two live testnet voting processes share one host with unequal voting power. Two further deployments pending. Separate keys/processes do not establish independence. A third, non-voting testnet RPC node synchronized on the same host: all three matched the common block and the local gateway returned HTTP 200. Dedicated public routing remains disabled.
 - Real trading, exchange custody integration, liquidity and TPA market price not verified. Independent audit and legal review outstanding.
 
 ## Resources

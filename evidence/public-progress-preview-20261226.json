@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Local candidate HTML/CSS intercepted; public API and unchanged assets live; not published",
+  "checks": [
+    {
+      "url": "/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "url": "/launch/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "url": "/network/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "url": "/developers/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "url": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "url": "/launch/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "url": "/network/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "url": "/developers/",
+      "width": 390,
+      "overflow": false
+    }
+  ]
+}

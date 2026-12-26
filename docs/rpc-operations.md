@@ -1,5 +1,5 @@
 # Hosted testnet RPC operations
-Date: 2026-12-26. A separate non-voting full node runs on the existing testnet VPS. Both existing voting processes remain on one host. Synchronization must complete before the new read edge serves data.
+Date: 2026-12-26. A separate non-voting full node runs on the existing testnet VPS. Both existing voting processes remain on one host. The new read edge fails closed during sync. At 01:28 UTC on 2026-12-26, the full node completed synchronization; all three same-host processes agreed on the common block and the local read gateway returned HTTP 200. The monitor was healthy with no active alerts. See [verified synchronization evidence](../evidence/rpc-synchronized-20261226.json).
 
 | Component | Binding | Status |
 |---|---|---|

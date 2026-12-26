@@ -1,0 +1,23 @@
+{
+    "status":  "PASS",
+    "utc":  "2026-12-26T01:28:08Z",
+    "chainId":  "tpa-testnet-1",
+    "votingValidatorCount":  2,
+    "nonVotingFullNodeCount":  1,
+    "sharedHost":  true,
+    "independentOperatorsVerified":  false,
+    "heightAtMonitor":  32694,
+    "latestObservedHeight":  32695,
+    "allThreeCaughtUp":  true,
+    "matchingBlock":  true,
+    "localReadGatewayHttpStatus":  200,
+    "monitorHealthy":  true,
+    "alerts":  [
+
+               ],
+    "availableRamMiB":  4197,
+    "freeDiskGiB":  91,
+    "publicDedicatedRpc":  false,
+    "mainnetLive":  false,
+    "scope":  "Hosted testnet, shared host. Local gateway only."
+}

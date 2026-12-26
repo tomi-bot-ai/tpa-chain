@@ -1,0 +1,90 @@
+{
+  "status": "PASS_PUBLIC_TESTNET_READONLY_RPC",
+  "utc": "2026-12-26T01:57:48.548Z",
+  "chainId": "tpa-testnet-1",
+  "publicRpc": "https://tpachain.com/rpc/testnet/",
+  "height": 33042,
+  "votingPower": 0,
+  "sharedValidatorHost": true,
+  "independentOperatorsVerified": false,
+  "mainnetLive": false,
+  "publicBroadcast": false,
+  "rawPortsPublic": false,
+  "checks": [
+    {
+      "route": "/status",
+      "status": 200
+    },
+    {
+      "route": "/block?height=381",
+      "status": 200
+    },
+    {
+      "route": "/commit?height=381",
+      "status": 200
+    },
+    {
+      "route": "/tx?hash=0x726DCE1F302DBDAD5E5ED25B13E432EFE1BA24F33D33F1A7A96D3C09378DED8A&prove=false",
+      "status": 200
+    },
+    {
+      "route": "/rest/cosmos/base/tendermint/v1beta1/node_info",
+      "status": 200
+    },
+    {
+      "route": "/rest/cosmos/bank/v1beta1/balances/tpa1dl8wk6kdtpmsxeq8l8rt5stpueh8dh8u03l477",
+      "status": 200
+    },
+    {
+      "route": "/broadcast_tx_sync",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "route": "/block?height=abc",
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "route": "/status",
+      "method": "POST",
+      "status": 405
+    },
+    {
+      "route": "/unsafe_flush_mempool",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "check": "bounded rate-limit test",
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        429,
+        200,
+        429,
+        429,
+        429
+      ]
+    },
+    {
+      "page": "/",
+      "status": 200
+    },
+    {
+      "page": "/launch/",
+      "status": 200
+    },
+    {
+      "page": "/network/",
+      "status": 200
+    },
+    {
+      "page": "/developers/",
+      "status": 200
+    }
+  ]
+}

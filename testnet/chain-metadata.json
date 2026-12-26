@@ -21,23 +21,23 @@
     "testnet": {
       "chainId": "tpa-testnet-1",
       "lastVerifiedStatus": "see live status endpoint",
-      "lastVerifiedAtUtc": "2026-12-24T02:54:37.503417+00:00",
+      "lastVerifiedAtUtc": "2026-12-26T01:56:39Z",
       "validatorCount": null,
       "genesisSha256": "1be1c7a80192bcd191c8854e93c9d86db20699a9628a479d52809d6ae0c5436a",
       "genesisUrl": "https://tpachain.com/testnet-genesis.json",
       "verificationUrl": "https://tpachain.com/testnet-verification.json",
-      "publicRpc": null,
+      "publicRpc": "https://tpachain.com/rpc/testnet/",
       "publicP2p": false,
       "publicExplorer": "https://tpachain.com/explorer/",
       "independentValidatorOperatorsVerified": false,
-      "scope": "Hosted testnet; live restricted HTTPS read-only API; mainnet and public RPC/P2P not deployed",
+      "scope": "Hosted testnet; restricted HTTPS read-only API and dedicated RPC/selected REST reads; mainnet, raw node ports, gRPC and P2P not public",
       "publicReadOnlyApi": "https://tpachain.com/api/testnet/status",
       "networkStatusUrl": "https://tpachain.com/network/",
       "validatorCountSource": "https://tpachain.com/api/testnet/status",
       "lastVerifiedValidatorCount": 2,
       "twoValidatorVerificationUrl": "https://tpachain.com/testnet-two-validator-verification.json",
       "sameHost": true,
-      "additionalValidatorDeployments": "Two planned; separate hosts not yet provisioned",
+      "additionalValidatorDeployments": "Two further deployments planned; independent hosting and operators not verified",
       "readOnlyEndpoints": {
         "status": "https://tpachain.com/api/testnet/status",
         "block": "https://tpachain.com/api/testnet/block?height=HEIGHT",
@@ -49,7 +49,8 @@
       },
       "readOnlyRpcFallback": "Two verified loopback RPC endpoints on the same VPS; fresh data required; cross-check finalized block when both available",
       "functionalVerificationUrl": "https://tpachain.com/testnet-functional-verification.json",
-      "openApiUrl": "https://tpachain.com/testnet-openapi.json"
+      "openApiUrl": "https://tpachain.com/testnet-openapi.json",
+      "publicRpcStatusUrl": "https://tpachain.com/rpc/testnet/status"
     },
     "sdkUpstreamCommit": "f2e6295b662fdb27ea33da1296c29588ccdaab42",
     "sdkTpaSourceCommit": "46165e2c4a161bb614f866a068c8df3b5ebca4a4",
@@ -78,7 +79,10 @@
     "publicTrading": false,
     "depositWithdrawal": false,
     "independentAudit": false,
-    "hostedTestnetRehearsal": "pass"
+    "hostedTestnetRehearsal": "pass",
+    "exchangePreReview": "prepared",
+    "dedicatedTestnetRpc": "synchronized; public HTTPS read-only gateway verified",
+    "localMonitoring": "active at verification snapshot"
   },
   "links": {
     "website": "https://tpachain.com/",
@@ -88,7 +92,25 @@
     "network": "https://tpachain.com/network/",
     "explorer": "https://tpachain.com/explorer/",
     "sourceRepository": "https://github.com/tomi-bot-ai/tpa-chain",
-    "testnetDocumentationRelease": "https://github.com/tomi-bot-ai/tpa-chain/releases/tag/v0.1.0-testnet-docs"
+    "testnetDocumentationRelease": "https://github.com/tomi-bot-ai/tpa-chain/releases/tag/v0.1.0-testnet-docs",
+    "developmentProgress": "https://tpachain.com/launch/",
+    "listingPreReview": "https://github.com/tomi-bot-ai/tpa-chain/blob/main/docs/listing-review-pack.md"
   },
-  "asOf": "2026-12-24"
+  "asOf": "2026-12-26",
+  "progress": {
+    "asOf": "2026-12-26",
+    "scope": "Hosted testnet; not mainnet",
+    "votingValidatorsLastVerified": 2,
+    "sharedValidatorHost": true,
+    "dedicatedNonVotingRpc": "synchronized; public HTTPS read-only gateway verified; raw ports and broadcast disabled",
+    "localMonitoringSeconds": 30,
+    "externalAlertDelivery": false,
+    "withdrawalRehearsalChecks": 15,
+    "depositVerifierChecks": 18,
+    "liveMarketQuotes": "verified indicative Kraken spot estimates; no execution",
+    "productionGenesisFinal": false,
+    "listingPackage": "technical pre-review, no application or acceptance",
+    "evidence": "https://github.com/tomi-bot-ai/tpa-chain/blob/main/docs/listing-review-pack.md",
+    "publicTestnetRpc": "https://tpachain.com/rpc/testnet/"
+  }
 }

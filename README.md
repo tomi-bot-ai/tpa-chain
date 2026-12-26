@@ -19,6 +19,7 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 | Explorer | https://tpachain.com/explorer/ |
 | Developer portal | https://tpachain.com/developers/ |
 | Live public status | https://tpachain.com/api/testnet/status |
+| Dedicated testnet RPC (read-only HTTPS) | https://tpachain.com/rpc/testnet/status |
 | Wallet | https://tpachain.com/wallet/ |
 | Whitepaper | https://tpachain.com/whitepaper.pdf |
 

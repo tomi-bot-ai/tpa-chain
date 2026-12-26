@@ -32,3 +32,13 @@ Obtain transaction details, require result code 0, compare the **expected recipi
 Raw RPC, gRPC, public P2P, broadcast and signing are not exposed through this read bridge. Wallet can prepare a non-signed native message with a suggested staging fee, not a complete signed transaction. Production signer, chain configuration and transaction submission must be independently validated.
 
 Machine-readable OpenAPI: [openapi.json](openapi.json) and https://tpachain.com/testnet-openapi.json.
+
+## Dedicated hosted testnet RPC and REST (GET-only)
+Base: https://tpachain.com/rpc/testnet/ . This is a restricted CometBFT read gateway, not a raw JSON-RPC POST, transaction broadcast, WebSocket, gRPC or production service.
+Examples:
+    curl https://tpachain.com/rpc/testnet/status
+    curl 'https://tpachain.com/rpc/testnet/block?height=381'
+    curl 'https://tpachain.com/rpc/testnet/commit?height=381'
+    curl https://tpachain.com/rpc/testnet/rest/cosmos/base/tendermint/v1beta1/node_info
+
+Expected chain ID tpa-testnet-1; gateway requires a synchronized non-voting node with fresh blocks. Public edge rate limits 3 requests/sec per IP (burst 6), shared upstream additionally limits requests. Respect 429 and use backoff. Public raw ports, signing and broadcasting are disabled. See [RPC operations](rpc-operations.md) and [verified live checks](../evidence/public-testnet-rpc-20261226.json).

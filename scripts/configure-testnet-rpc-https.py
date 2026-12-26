@@ -70,8 +70,9 @@ def source_vhost():
     dump=run('nginx','-T')
     sections=re.split(r'^# configuration file (.+?):\s*$',dump,flags=re.M)
     files=[P(sections[i]).resolve() for i in range(1,len(sections),2)]
+    target=P("/etc/nginx/sites-enabled/tpachain.com").resolve(strict=True)
     candidates=[]
-    # Inspect only configured files; ignore comments and quoted braces. Match exact served root and TLS host.
+    # Inspect only configured files; ignore comments and quoted braces. Match the configured TPA Chain site file and exact TLS apex host.
     tok=re.compile(r'#.*?$|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}]|\bserver\s*(?=\{)',re.M)
     for f in dict.fromkeys(files):
         if not f.is_file() or f.suffix in ('.pem','.key'): continue
@@ -89,10 +90,10 @@ def source_vhost():
                 if server_start and depth==server_start[1]:
                     start,_=server_start; block=text[start:m.start()]
                     plain=re.sub(r'(?m)#.*$','',block)
-                    if re.search(r'\bserver_name\s+[^;]*\btpachain\.com(?:\s|;)',plain) and re.search(r'\blisten\s+[^;]*\b443\b[^;]*;',plain) and re.search(r'\broot\s+/?opt/tpa-chain-stage/release-v4/www\s*;',plain):
+                    if f == target and re.search(r'\bserver_name\s+tpachain\.com\s*;',plain) and re.search(r'\blisten\s+[^;]*\b443\b[^;]*;',plain):
                         candidates.append((f,text,start,block))
                     server_start=None
-    check(len(candidates)==1,'Expected exactly one configured TLS vhost for TPA Chain web root, found '+str(len(candidates)))
+    check(len(candidates)==1,'Expected exactly one configured TLS apex vhost from tpachain.com, found '+str(len(candidates)))
     return candidates[0]
 def settings(user,ip):
     return dict(line.split(' ',1) for line in run('/usr/sbin/sshd','-T','-C',f'user={user},host=rpc-node,addr={ip}').splitlines() if ' ' in line)
@@ -176,6 +177,57 @@ def publish(backup):
         run('nginx','-t');run('systemctl','reload','nginx')
         raise
     print('HTTPS RPC route published and verified: https://tpachain.com/rpc/testnet/status',flush=True)
+
+def update_site(backup):
+    """Update the four progress pages and testnet metadata only after HTTPS succeeds."""
+    # Read from the actual endpoint and authenticate chain identity before claiming availability.
+    j=request('/status',local=False)['result']
+    check(j['node_info']['network']=='tpa-testnet-1' and j['sync_info']['catching_up'] is False and int(j['validator_info']['voting_power'])==0,'Cannot claim public RPC: live verification failed')
+    names=['index.html','launch/index.html','network/index.html','developers/index.html','chain-metadata.json']
+    original={n:(ROOT/n).read_text(encoding='utf8') for n in names}
+    address='https://tpachain.com/rpc/testnet/status'
+    md=json.loads(original['chain-metadata.json'])
+    if md.get('protocol',{}).get('testnet',{}).get('publicRpc')=='https://tpachain.com/rpc/testnet/':
+        print('Public progress metadata already updated.',flush=True);return
+    def replace(s,a,b):
+        check(s.count(a)==1,'Unexpected public progress text: '+a)
+        return s.replace(a,b,1)
+    out={}
+    for n in names[:2]:
+        s=original[n]
+        s=replace(s,'Synchronized / local gateway live','Operational / public HTTPS')
+        s=replace(s,'Public dedicated endpoint not routed.','Dedicated read-only RPC is public over HTTPS: <a href="/rpc/testnet/status">live RPC status</a>.')
+        out[n]=s
+    out['network/index.html']=replace(original['network/index.html'],'Public routing remains disabled.','Dedicated read-only RPC is accessible via rate-limited HTTPS: <a href="/rpc/testnet/status">live RPC status</a>.')
+    out['developers/index.html']=replace(original['developers/index.html'],'Read-only, rate-limited endpoints. Raw RPC, gRPC, public P2P, broadcasting and signing are not exposed.','Read-only, rate-limited endpoints. Dedicated CometBFT RPC over HTTPS: <a href="/rpc/testnet/status">GET /rpc/testnet/status</a>; selected REST reads are available under /rpc/testnet/rest/. Raw ports, gRPC, public P2P, broadcasting and signing remain disabled.')
+    check(md['project']=='TPA Chain' and md['protocol']['mainnetLive'] is False and md['protocol']['testnet']['chainId']=='tpa-testnet-1','Unexpected metadata')
+    testnet=md['protocol']['testnet']
+    testnet['publicRpc']='https://tpachain.com/rpc/testnet/'
+    testnet['publicRpcStatusUrl']=address
+    testnet['scope']='Hosted testnet; restricted HTTPS read-only API and dedicated RPC/selected REST reads; mainnet, raw node ports, gRPC and P2P not public'
+    testnet['lastVerifiedAtUtc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+    md['status']['dedicatedTestnetRpc']='synchronized; public HTTPS read-only gateway verified'
+    md['progress']['dedicatedNonVotingRpc']='synchronized; public HTTPS read-only gateway verified; raw ports and broadcast disabled'
+    md['progress']['publicTestnetRpc']=testnet['publicRpc']
+    out['chain-metadata.json']=json.dumps(md,indent=2,ensure_ascii=False)+'\n'
+    folder=backup/'site-progress'
+    folder.mkdir(mode=0o700)
+    for n in names:
+        dest=folder/n;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/n,dest)
+    changed=[]
+    try:
+        for n,s in out.items(): atomic(ROOT/n,s);changed.append(n)
+        for n in names[:4]:
+            url='https://tpachain.com/'+('' if n=='index.html' else n.removesuffix('index.html'))
+            with urllib.request.urlopen(url,timeout=10) as r:
+                check(b'/rpc/testnet/status' in r.read(2*1024*1024),'Public site link verification failed: '+n)
+        with urllib.request.urlopen('https://tpachain.com/chain-metadata.json',timeout=10) as r:
+            check(json.load(r)['protocol']['testnet']['publicRpc']==testnet['publicRpc'],'Public metadata verification failed')
+    except Exception:
+        for n in changed: atomic(ROOT/n,original[n])
+        raise
+    print('Public roadmap, Network, Developers and chain metadata updated.',flush=True)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source-ip',required=True);p.add_argument('--pubkey',required=True);p.add_argument('--apply',action='store_true')
@@ -204,5 +256,6 @@ def main():
             time.sleep(5)
     print('Dedicated testnet full node height '+str(height),flush=True)
     publish(backup)
+    update_site(backup)
     print('Backup: '+str(backup))
 if __name__=='__main__':main()

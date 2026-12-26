@@ -1,0 +1,22 @@
+{
+    "status":  "PASS_PUBLIC_HTTPS_DEPLOYED",
+    "verifiedAtUtc":  "2026-12-26T01:36:36.4911855Z",
+    "sourceCommit":  "e033cc99f8f36876af851d7edf09d82ea10c8beb",
+    "scope":  "Public progress pages and chain metadata; hosted testnet only",
+    "staticFilesApplied":  6,
+    "publicChecks":  [
+                         "https://tpachain.com/",
+                         "https://tpachain.com/launch/",
+                         "https://tpachain.com/network/",
+                         "https://tpachain.com/developers/",
+                         "https://tpachain.com/progress-20261226.css",
+                         "https://tpachain.com/chain-metadata.json"
+                     ],
+    "testnetChainId":  "tpa-testnet-1",
+    "observedHeight":  32787,
+    "votingValidators":  2,
+    "dedicatedNonVotingNodeSynchronized":  true,
+    "dedicatedPublicRpc":  false,
+    "mainnetLive":  false,
+    "servicesUnchanged":  true
+}

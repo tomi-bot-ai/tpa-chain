@@ -36,6 +36,12 @@ TPA Chain is a native-asset blockchain development project built from the Cosmos
 - [Developer smoke test](scripts/smoke-api.cjs)
 - [Source patch and upstream license](source/UPSTREAM.md)
 
+- [Hosted RPC operations and recovery](docs/rpc-operations.md)
+- [Real spot quote integration](docs/market-integration.md)
+- [Exchange technical pre-review package](docs/listing-review-pack.md)
+- [Live testnet transfer verification](evidence/live-exchange-verification-20261226.json)
+- [Unsigned withdrawal rehearsal](evidence/withdrawal-rehearsal-20261226.json)
+
 ## Quick start
 Run `node scripts/smoke-api.cjs` using Node.js 20+ to verify live read-only integrations. To build a local daemon on Linux with Git and Go 1.23.12, follow [the build guide](docs/build-and-node.md). The current hosted testnet is not open for joining through public P2P; build a distinct local test network instead.
 

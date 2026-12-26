@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "checks": 15,
+  "scope": "Unsigned testnet withdrawal rehearsal and reconciliation against historical live transfer; no new broadcast, no custody or production funds."
+}

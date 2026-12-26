@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-26T01:16:29.905Z",
+  "chain_id": "tpa-testnet-1",
+  "height": "32554",
+  "validator_count": 2,
+  "fresh_rpc_count": 2,
+  "checks": [
+    "testnet identity and freshness",
+    "wallet, explorer, network, developers and staking tab",
+    "live staking testnet read",
+    "three verified real spot estimates without execution",
+    "unlisted TPA price rejected",
+    "write method rejected"
+  ],
+  "market_samples": [
+    {
+      "to": "usdc-eth",
+      "output": "61.246124",
+      "source": "Kraken spot",
+      "fetchedAt": "2026-12-26T01:16:23.781Z",
+      "executionEnabled": false
+    },
+    {
+      "to": "ethereum",
+      "output": "0.038562774706245355",
+      "source": "Kraken spot",
+      "fetchedAt": "2026-12-26T01:16:23.781Z",
+      "executionEnabled": false
+    },
+    {
+      "to": "bitcoin",
+      "output": "0.00122727",
+      "source": "Kraken spot",
+      "fetchedAt": "2026-12-26T01:16:23.781Z",
+      "executionEnabled": false
+    }
+  ],
+  "mainnet_live": false,
+  "production_deposit_credit": false
+}

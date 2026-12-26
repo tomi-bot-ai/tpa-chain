@@ -1,0 +1,33 @@
+{
+    "status":  "DEPLOYED_TESTNET_ONLY_SYNC_IN_PROGRESS",
+    "utc":  "2026-12-26T01:20:51Z",
+    "chainId":  "tpa-testnet-1",
+    "existingValidatorCount":  2,
+    "sharedHost":  true,
+    "independentOperatorsVerified":  false,
+    "validatorHeights":  [
+                             32608,
+                             32608
+                         ],
+    "validatorPowers":  [
+                            100000,
+                            1000
+                        ],
+    "rpcHeight":  20754,
+    "rpcCatchingUp":  true,
+    "rpcVotingPower":  0,
+    "dedicatedEdgeHttpStatus":  503,
+    "blockedBroadcastHttpStatus":  404,
+    "invalidHeightHttpStatus":  400,
+    "restNodeInfoHttpStatus":  200,
+    "rpcRestGrpcLoopback":  true,
+    "monitorTimerActive":  true,
+    "monitorIntervalSeconds":  30,
+    "localAlert":  "rpc_not_ready",
+    "externalAlertDelivery":  false,
+    "ramAvailableMiB":  4786,
+    "freeDiskGiB":  92,
+    "publicDedicatedRpc":  false,
+    "mainnetLive":  false,
+    "nonSigningConfigBackupVerified":  true
+}

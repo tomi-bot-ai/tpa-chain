@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Two RPC candidate matches and no credit permission",
+    "Wrong chain",
+    "RPC catching up",
+    "Too few later blocks",
+    "Wrong checkpoint",
+    "RPC block disagreement",
+    "Failed transaction",
+    "Failed block result",
+    "Invalid inclusion bytes",
+    "Noncanonical commit",
+    "Wrong memo",
+    "Wrong amount",
+    "Wrong recipient",
+    "Wrong denom",
+    "Multiple messages",
+    "Duplicate endpoints",
+    "Non-HTTPS external RPC",
+    "Wrong bytes hash"
+  ],
+  "scope": "Synthetic RPC/protobuf verification and fail-closed logic. No real signing or crediting. Linux smoke separately records actual native test transfers.",
+  "utc": "2026-12-26T01:22:02.474Z"
+}

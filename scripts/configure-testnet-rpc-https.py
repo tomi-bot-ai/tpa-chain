@@ -230,7 +230,7 @@ def update_site(backup):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--source-ip',required=True);p.add_argument('--pubkey',required=True);p.add_argument('--apply',action='store_true')
+    p.add_argument('--source-ip',required=True);p.add_argument('--pubkey',required=True);p.add_argument('--ready-token',required=True);p.add_argument('--apply',action='store_true')
     args=p.parse_args();ip=str(ipaddress.IPv4Address(args.source_ip))
     key=args.pubkey.strip()
     check(re.fullmatch(r'ssh-ed25519 [A-Za-z0-9+/=]{68} tpa-testnet-rpc-tunnel',key) is not None,'Expected dedicated public Ed25519 key')
@@ -247,13 +247,30 @@ def main():
         check((P(u.pw_dir)/'.ssh/authorized_keys').read_text()==expected,'Existing key differs')
         backup.mkdir(mode=0o700,parents=True,exist_ok=False)
     else: authorize(ip,key,backup)
-    print('Waiting for the sender tunnel; existing website stays unchanged until healthy.',flush=True)
-    deadline=time.monotonic()+95
-    while True:
-        try: height=health();break
-        except Exception:
-            if time.monotonic()>deadline:raise RuntimeError('Tunnel not healthy; HTTPS configuration not changed. Retry after sender is online.')
-            time.sleep(5)
+    # The exact sender was blocked after earlier pre-authorization attempts.
+    # Remove only its SSH-jail ban, if present, and only after the restricted key is installed.
+    if shutil.which('fail2ban-client'):
+        try: jail=run('fail2ban-client','status','sshd')
+        except subprocess.CalledProcessError: jail=''
+        for line in jail.splitlines():
+            if 'Banned IP list:' in line and ip in line.split('Banned IP list:',1)[1].split():
+                run('fail2ban-client','set','sshd','unbanip',ip)
+                print('Cleared prior SSH jail ban for the authorized sender only.',flush=True)
+                break
+    check(re.fullmatch(r'[a-f0-9]{32}',args.ready_token) is not None,'Invalid readiness token')
+    marker=ROOT/('rpc-stage-ready-'+args.ready_token+'.json')
+    check(not marker.exists(),'Readiness marker already exists')
+    atomic(marker,json.dumps({'ready':True,'token':args.ready_token})+'\n',0o644)
+    print('Receiver authorized. Waiting for the sender tunnel; existing website stays unchanged until healthy.',flush=True)
+    try:
+        deadline=time.monotonic()+110
+        while True:
+            try: height=health();break
+            except Exception:
+                if time.monotonic()>deadline:raise RuntimeError('Tunnel not healthy; HTTPS configuration not changed. Retry after sender is online.')
+                time.sleep(5)
+    finally:
+        if marker.exists(): marker.unlink()
     print('Dedicated testnet full node height '+str(height),flush=True)
     publish(backup)
     update_site(backup)

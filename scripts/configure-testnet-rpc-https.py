@@ -165,11 +165,26 @@ def publish(backup):
         atomic(LIM,LIMITS,0o644);atomic(SNIP,LOCATION,0o644)
         atomic(f,old[:at]+'\n    '+VHOST_MARK+'\n    include '+str(SNIP)+';\n'+old[at:])
         run('nginx','-t')
-        check(str(LIM) in run('nginx','-T'),'Rate limit configuration not included')
+        loaded=run('nginx','-T')
+        check(str(LIM) in loaded and str(SNIP) in loaded,'RPC limits or location configuration not included')
         run('systemctl','reload','nginx')
-        # Public route should serve exact chain. No state-changing action attempted.
-        j=request('/status',local=False)['result']
-        check(j['node_info']['network']=='tpa-testnet-1' and j['sync_info']['catching_up'] is False and int(j['validator_info']['voting_power'])==0,'Public route verification failed')
+        # Nginx reload is asynchronous; allow new TLS workers to accept connections.
+        # No state-changing action attempted. Verify the actual HTTPS route, not only loopback.
+        deadline=time.monotonic()+30
+        time.sleep(2)
+        while True:
+            try:
+                j=request('/status',local=False)['result']
+                check(j['node_info']['network']=='tpa-testnet-1' and j['sync_info']['catching_up'] is False and int(j['validator_info']['voting_power'])==0,'Public route verification failed')
+                break
+            except Exception as e:
+                if time.monotonic()>deadline:
+                    try:
+                        local=run('curl','-sS','--max-time','6','--resolve','tpachain.com:443:127.0.0.1','-o','/dev/null','-w','%{http_code}','https://tpachain.com/rpc/testnet/status')
+                    except Exception: local='unavailable'
+                    raise RuntimeError('HTTPS route not verified after reload; last error: '+str(e)+'; direct local TLS response: '+local) from e
+                print('Waiting for HTTPS workers: '+str(e),flush=True)
+                time.sleep(2)
     except Exception:
         atomic(f,old)
         for p in [LIM,SNIP]:
